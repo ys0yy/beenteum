@@ -42,6 +42,7 @@ public class CafeDetailRepository {
                 FROM cafes c
                 LEFT JOIN cafe_space_info s ON s.cafe_id = c.cafe_id
                 WHERE c.cafe_id = :cafeId
+                  AND c.status = 'ACTIVE'
                 """;
         var params = new MapSqlParameterSource("cafeId", cafeId);
         return jdbc.query(sql, params, (rs, rowNum) -> mapCafeBaseRow(rs)).stream().findFirst();

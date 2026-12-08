@@ -114,4 +114,15 @@ class CafeDetailServiceTest {
         assertEquals("INSUFFICIENT_DATA", response.congestion().state());
         assertEquals(0, response.congestion().sampleCount());
     }
+    @Test
+    void getCafeDetailThrowsNotFoundWhenCafeInactive() {
+        when(cafeDetailRepository.findCafeById(20L)).thenReturn(Optional.empty());
+
+        BusinessException ex = assertThrows(
+                BusinessException.class,
+                () -> cafeDetailService.getCafeDetail(20L)
+        );
+        assertEquals(ErrorCode.RESOURCE_NOT_FOUND, ex.getErrorCode());
+    }
+
 }
